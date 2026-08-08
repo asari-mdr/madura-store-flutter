@@ -11,7 +11,7 @@ class MaduraStoreApp extends StatelessWidget {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
       title: 'MADURA STORE',
-      theme: AppTheme.lightTheme,
+      theme: AppTheme.light,
       home: const SplashPage(),
     );
   }

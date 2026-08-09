@@ -9,16 +9,29 @@ class DashboardPage extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: AppColors.background,
+
+      // ============================================================
+      // BODY
+      // ============================================================
       body: SafeArea(
         child: CustomScrollView(
           slivers: [
+            // ============================================================
+            // HEADER
+            // ============================================================
             SliverToBoxAdapter(child: _buildHeader()),
 
+            // ============================================================
+            // SUMMARY CARDS
+            // ============================================================
             SliverPadding(
               padding: const EdgeInsets.fromLTRB(20, 20, 20, 0),
               sliver: SliverToBoxAdapter(child: _buildSummaryCards()),
             ),
 
+            // ============================================================
+            // WEEKLY REVENUE TITLE
+            // ============================================================
             SliverPadding(
               padding: const EdgeInsets.fromLTRB(20, 28, 20, 0),
               sliver: SliverToBoxAdapter(
@@ -26,11 +39,17 @@ class DashboardPage extends StatelessWidget {
               ),
             ),
 
+            // ============================================================
+            // WEEKLY REVENUE CHART
+            // ============================================================
             SliverPadding(
               padding: const EdgeInsets.fromLTRB(20, 12, 20, 0),
               sliver: SliverToBoxAdapter(child: _buildRevenueChart()),
             ),
 
+            // ============================================================
+            // RECENT ACTIVITY TITLE
+            // ============================================================
             SliverPadding(
               padding: const EdgeInsets.fromLTRB(20, 28, 20, 0),
               sliver: SliverToBoxAdapter(
@@ -41,11 +60,17 @@ class DashboardPage extends StatelessWidget {
               ),
             ),
 
+            // ============================================================
+            // RECENT ACTIVITY
+            // ============================================================
             SliverPadding(
               padding: const EdgeInsets.fromLTRB(20, 12, 20, 0),
               sliver: SliverToBoxAdapter(child: _buildRecentActivity()),
             ),
 
+            // ============================================================
+            // LOW STOCK TITLE
+            // ============================================================
             SliverPadding(
               padding: const EdgeInsets.fromLTRB(20, 28, 20, 0),
               sliver: SliverToBoxAdapter(
@@ -56,6 +81,9 @@ class DashboardPage extends StatelessWidget {
               ),
             ),
 
+            // ============================================================
+            // LOW STOCK PRODUCTS
+            // ============================================================
             SliverPadding(
               padding: const EdgeInsets.fromLTRB(20, 12, 20, 30),
               sliver: SliverToBoxAdapter(child: _buildLowStockProducts()),
@@ -63,7 +91,6 @@ class DashboardPage extends StatelessWidget {
           ],
         ),
       ),
-      bottomNavigationBar: const _DashboardBottomNavigation(),
     );
   }
 
@@ -85,6 +112,9 @@ class DashboardPage extends StatelessWidget {
       ),
       child: Row(
         children: [
+          // ============================================================
+          // PROFILE ICON
+          // ============================================================
           Container(
             width: 46,
             height: 46,
@@ -104,6 +134,9 @@ class DashboardPage extends StatelessWidget {
 
           const SizedBox(width: 12),
 
+          // ============================================================
+          // TITLE
+          // ============================================================
           const Expanded(
             child: Column(
               mainAxisAlignment: MainAxisAlignment.center,
@@ -130,6 +163,9 @@ class DashboardPage extends StatelessWidget {
             ),
           ),
 
+          // ============================================================
+          // NOTIFICATION
+          // ============================================================
           Container(
             width: 42,
             height: 42,
@@ -177,7 +213,7 @@ class DashboardPage extends StatelessWidget {
   Widget _buildSummaryCards() {
     return Column(
       children: [
-        _SummaryCard(
+        const _SummaryCard(
           label: 'OMZET HARI INI',
           value: 'Rp 12.500.000',
           icon: Icons.account_balance_wallet_rounded,
@@ -186,7 +222,7 @@ class DashboardPage extends StatelessWidget {
 
         const SizedBox(height: 14),
 
-        _SummaryCard(
+        const _SummaryCard(
           label: 'PENJUALAN BULAN INI',
           value: '145 Units',
           icon: Icons.shopping_cart_rounded,
@@ -195,7 +231,7 @@ class DashboardPage extends StatelessWidget {
 
         const SizedBox(height: 14),
 
-        _ProfitCard(),
+        const _ProfitCard(),
       ],
     );
   }
@@ -259,7 +295,7 @@ class DashboardPage extends StatelessWidget {
           Expanded(
             child: Row(
               crossAxisAlignment: CrossAxisAlignment.end,
-              children: [
+              children: const [
                 _RevenueBar(day: 'Mon', value: 0.45, amount: '8.2M'),
                 _RevenueBar(day: 'Tue', value: 0.68, amount: '12.4M'),
                 _RevenueBar(day: 'Wed', value: 0.52, amount: '9.5M'),
@@ -339,7 +375,7 @@ class DashboardPage extends StatelessWidget {
   }
 
   // ============================================================
-  // LOW STOCK
+  // LOW STOCK PRODUCTS
   // ============================================================
 
   Widget _buildLowStockProducts() {
@@ -375,9 +411,9 @@ class DashboardPage extends StatelessWidget {
   }
 }
 
-// ================================================================
+// ============================================================================
 // SUMMARY CARD
-// ================================================================
+// ============================================================================
 
 class _SummaryCard extends StatelessWidget {
   final String label;
@@ -461,11 +497,13 @@ class _SummaryCard extends StatelessWidget {
   }
 }
 
-// ================================================================
+// ============================================================================
 // PROFIT CARD
-// ================================================================
+// ============================================================================
 
 class _ProfitCard extends StatelessWidget {
+  const _ProfitCard();
+
   @override
   Widget build(BuildContext context) {
     return Container(
@@ -534,7 +572,7 @@ class _ProfitCard extends StatelessWidget {
             child: const LinearProgressIndicator(
               value: 0.75,
               minHeight: 7,
-              backgroundColor: Color(0x334FFFFFFF),
+              backgroundColor: Color.fromARGB(79, 110, 94, 94),
               valueColor: AlwaysStoppedAnimation<Color>(
                 AppColors.secondaryFixed,
               ),
@@ -551,6 +589,7 @@ class _ProfitCard extends StatelessWidget {
                   style: TextStyle(fontSize: 11, color: Colors.white70),
                 ),
               ),
+
               Text(
                 'Rp 60M',
                 style: TextStyle(
@@ -567,9 +606,9 @@ class _ProfitCard extends StatelessWidget {
   }
 }
 
-// ================================================================
+// ============================================================================
 // REVENUE BAR
-// ================================================================
+// ============================================================================
 
 class _RevenueBar extends StatelessWidget {
   final String day;
@@ -624,9 +663,9 @@ class _RevenueBar extends StatelessWidget {
   }
 }
 
-// ================================================================
+// ============================================================================
 // CHART DAY
-// ================================================================
+// ============================================================================
 
 class _ChartDay extends StatelessWidget {
   final String text;
@@ -646,9 +685,9 @@ class _ChartDay extends StatelessWidget {
   }
 }
 
-// ================================================================
+// ============================================================================
 // ACTIVITY ITEM
-// ================================================================
+// ============================================================================
 
 class _ActivityItem extends StatelessWidget {
   final IconData icon;
@@ -721,9 +760,9 @@ class _ActivityItem extends StatelessWidget {
   }
 }
 
-// ================================================================
+// ============================================================================
 // LOW STOCK CARD
-// ================================================================
+// ============================================================================
 
 class _LowStockCard extends StatelessWidget {
   final String name;
@@ -801,52 +840,6 @@ class _LowStockCard extends StatelessWidget {
           ),
         ],
       ),
-    );
-  }
-}
-
-// ================================================================
-// BOTTOM NAVIGATION
-// ================================================================
-
-class _DashboardBottomNavigation extends StatelessWidget {
-  const _DashboardBottomNavigation();
-
-  @override
-  Widget build(BuildContext context) {
-    return NavigationBar(
-      height: 72,
-      selectedIndex: 0,
-      backgroundColor: Colors.white,
-      indicatorColor: AppColors.primary.withValues(alpha: 0.10),
-      elevation: 8,
-      destinations: const [
-        NavigationDestination(
-          icon: Icon(Icons.dashboard_outlined),
-          selectedIcon: Icon(Icons.dashboard_rounded),
-          label: 'Dashboard',
-        ),
-        NavigationDestination(
-          icon: Icon(Icons.inventory_2_outlined),
-          selectedIcon: Icon(Icons.inventory_2_rounded),
-          label: 'Inventory',
-        ),
-        NavigationDestination(
-          icon: Icon(Icons.point_of_sale_outlined),
-          selectedIcon: Icon(Icons.point_of_sale_rounded),
-          label: 'POS',
-        ),
-        NavigationDestination(
-          icon: Icon(Icons.people_outline_rounded),
-          selectedIcon: Icon(Icons.people_rounded),
-          label: 'CRM',
-        ),
-        NavigationDestination(
-          icon: Icon(Icons.more_horiz_rounded),
-          selectedIcon: Icon(Icons.more_horiz_rounded),
-          label: 'More',
-        ),
-      ],
     );
   }
 }
